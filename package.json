@@ -18,6 +18,9 @@
     "hound-report": "node scripts/hound-report.js",
     "hound-from-run": "node scripts/hound-from-run.js",
     "hound-status": "node scripts/hound-status.js",
+    "gyro": "node scripts/gyro-ticket.js",
+    "gyro-file-bug": "node scripts/gyro-file-bug.mjs",
+    "gyro-comment": "node scripts/gyro-comment.mjs",
     "kb-lint": "node scripts/kb-lint.js"
   },
   "dependencies": {

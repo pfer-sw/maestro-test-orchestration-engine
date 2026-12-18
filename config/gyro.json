@@ -1,0 +1,13 @@
+{
+  "description": "Defaults for the gyro-* scripts (scripts/gyro-file-bug.mjs, scripts/gyro-comment.mjs). Ids come from your Gyro project: GET /api/projects/<project>/config (work types), /teams, releases on the board. (example — replace)",
+  "project": "PRJ",
+  "bug": {
+    "workTypeId": 0,
+    "componentId": 1,
+    "releaseId": null,
+    "teamIds": [],
+    "tags": ["Example"],
+    "priority": "medium",
+    "reporterId": ""
+  }
+}

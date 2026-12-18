@@ -180,6 +180,15 @@ prompt that would trigger a real-world escalation outside a deliberate, document
 `preconditions`, `preambleMessages[]`, `testPrompt`, `expectedBehaviors[]`,
 `unexpectedBehaviors[]` (plus matrix-specific fields such as `testMode`).
 
+## `gyro.json` — defaults for filing bugs and comments in Gyro
+
+Read by `scripts/gyro-file-bug.mjs` (and kept next to the Hound settings in `.env`: `HOUND_BASE_URL`, `HOUND_API_KEY`).
+`project` is the Gyro domain key new tickets go to; `bug` holds the ids every new bug carries — `workTypeId` (the
+project's Bug work type: `GET /api/projects/<project>/config`), `componentId`, `releaseId` (the release ticket's numeric
+id; `null` = none; a release past its due date refuses new tickets), `teamIds` (`GET /api/projects/<project>/teams`),
+`tags`, `priority` and `reporterId` (the tester's Gyro login — the bug is filed as them; never leave another person's).
+Per-bug overrides: `--release=<id>|none`, `--priority=`, `--tag=`.
+
 ## Figma mappings
 `{ _comment, _sections?, screens: { <key>: { figmaNodeId, figmaFrameName, sequenceIndex, isFinalFrame, notes, … } } }`.
 Keys are screen keys (e.g. `auth.login`, `notes.editor`), not taxonomy flow ids.

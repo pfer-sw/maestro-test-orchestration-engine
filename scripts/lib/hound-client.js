@@ -25,7 +25,8 @@ export class HoundError extends Error {
   }
 }
 
-async function request(method, path, { json, body, contentType } = {}) {
+/** Raw call to any Gyro API path (tickets, comments, attachments) — used by the gyro-* scripts. */
+export async function request(method, path, { json, body, contentType } = {}) {
   const headers = { 'X-API-Key': apiKey(), 'User-Agent': USER_AGENT, Accept: 'application/json' };
   if (json !== undefined) headers['Content-Type'] = 'application/json';
   if (contentType) headers['Content-Type'] = contentType;
