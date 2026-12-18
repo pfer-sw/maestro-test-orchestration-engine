@@ -168,6 +168,15 @@ Habits that each cost a report revision or a wrong verdict when skipped. They ap
    `docs/app/ios-automation-notes.md`.
 10. **A tool that should be there is missing** (a connector or MCP not in the session): say so and ask for a restart /
     reconnect before building a workaround.
+11. **Close follow-ups as you go.** Whenever a run, a chat digest, the tracker or the tester's evidence settles an item in
+    [`docs/FOLLOW-UPS.md`](docs/FOLLOW-UPS.md), tick it in the same turn (`[x]` + date + what closed it) — never wait to be asked.
+    Before listing "what's open", sweep the section against what this session already learned.
+12. **Save lessons as they happen, and treat saved knowledge as perishable.** The moment a run teaches something durable — a tool
+    trick, a gotcha, a rule confirmed or contradicted, a habit behind a catch, a mistake not to repeat — write it to its home in the
+    same turn (rules → `kb/local/rules/`, tooling → `docs/app/` or `scripts/`, Hound / tracker → `docs/workflows/`, a credited
+    catch → `docs/wins.md`, a working preference → memory), unprompted. Saved notes describe what was true when written: before
+    relying on one, check it still holds (build, environment, config, payload, code); when it no longer does, update or remove it
+    right away.
 
 ## Hooks — the rules the harness enforces
 
