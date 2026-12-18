@@ -11,9 +11,13 @@
  *   ask   editing an existing report under reports/                (non-negotiable 9 — delivered reports get _vN)
  *   ask   replacing the testability register wholesale             (non-negotiable 9 — append only)
  *   ask   any git push                                             (pushes happen when the tester asks)
+ *   deny  a tool from config/guard.json → accountGuards on an account whose traits match the rule (unit rule)
+ *   ask   the same tool on an email that is not in config/accounts.json
  *
  * Unit slot: tighten or loosen here — e.g. turn the clearState "ask" into "deny" when it wipes your dev endpoint,
- * or let one push target through without asking.
+ * or let one push target through without asking. Tool calls that are dangerous only for some account types (e.g. a
+ * back-office tool that runs sessions the in-app assistant never sees) go in config/guard.json, no code change — but
+ * add the tool to the PreToolUse matcher in .claude/settings.json.
  */
 import fs from 'fs';
 import path from 'path';
@@ -83,6 +87,18 @@ function maestroRun(input) {
   }
 }
 
+// config/guard.json → accountGuards: deny a tool on accounts whose flavor/tags/traits match, ask on unknown accounts.
+const readJson = (file) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); } catch { return null; } };
+function accountGuard(rule, input) {
+  const email = String(input[rule.emailField ?? 'email'] ?? '').toLowerCase();
+  const accounts = readJson('config/accounts.json')?.accounts ?? [];
+  const account = accounts.find((a) => String(a.email ?? '').toLowerCase() === email);
+  const why = `${rule.tool} on ${email || '(no email)'} — ${rule.reason}`;
+  if (!account) decide('ask', `${why} ${email || 'This account'} is not in config/accounts.json — approve only if it is not one of the protected account types.`);
+  const traits = JSON.stringify([account.flavor, account.tags, account.traits]).toLowerCase();
+  if (new RegExp(rule.denyWhen, 'i').test(traits)) decide('deny', why);
+}
+
 let raw = '';
 process.stdin.on('data', (chunk) => { raw += chunk; });
 process.stdin.on('end', () => {
@@ -91,6 +107,10 @@ process.stdin.on('end', () => {
     if (tool === 'Bash') bash(String(input.command ?? ''));
     else if (tool === 'Write' || tool === 'Edit') write(tool, input);
     else if (tool === 'mcp__maestro__run') maestroRun(input);
+    else {
+      const rule = (readJson('config/guard.json')?.accountGuards ?? []).find((r) => r.tool === tool);
+      if (rule) accountGuard(rule, input);
+    }
   } catch { /* fall through: no decision */ }
   process.exit(0);
 });

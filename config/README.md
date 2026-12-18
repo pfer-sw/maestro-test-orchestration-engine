@@ -190,6 +190,13 @@ the digest stays silent until a unit lists its own repos and turns it on. `clone
 your focus), `maxPerBranch`, `fetchEveryHours` (the hook fetches at most this often; it never clones). Cache:
 `.cache/backend-repos/` (gitignored).
 
+## `guard.json` — account guards for the PreToolUse hook (optional)
+
+`accountGuards[{tool, emailField, denyWhen, reason}]`: `scripts/hooks/guard.js` denies `tool` when the account named in
+the call's `emailField` has `flavor` / `tags` / `traits` (from `accounts.json`) matching the `denyWhen` regex, and asks the
+tester when the email is not in `accounts.json`. Add each `tool` to the PreToolUse matcher in `.claude/settings.json` —
+the hook only sees tools the matcher names. The shipped rule is an example.
+
 ## `gyro.json` — defaults for filing bugs and comments in Gyro
 
 Read by `scripts/gyro-file-bug.mjs` (and kept next to the Hound settings in `.env`: `HOUND_BASE_URL`, `HOUND_API_KEY`).

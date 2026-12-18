@@ -1,0 +1,11 @@
+{
+  "description": "Account guards for scripts/hooks/guard.js: block a tool call that is dangerous for some account types. Each rule names an MCP tool, the input field that holds the account email, and a regex over the account's flavor + tags + traits (config/accounts.json): a match → deny; an email not in accounts.json → the tester is asked. Add each rule's tool to the PreToolUse matcher in .claude/settings.json, or the hook never sees the call. (example — replace)",
+  "accountGuards": [
+    {
+      "tool": "mcp__example-backoffice__run_backend_sessions",
+      "emailField": "email",
+      "denyWhen": "\"assistant\"|ai-flavor",
+      "reason": "backend-run sessions are invisible to the in-app assistant: it gets no debrief and its session counts drift from the real ones. Do sessions in the app on these accounts."
+    }
+  ]
+}

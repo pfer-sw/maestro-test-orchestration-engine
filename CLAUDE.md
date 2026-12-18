@@ -141,6 +141,8 @@ assistant, actions with real-world side effects (payments, messages to real peop
 must never be entered. `bootstrap` fills this section; until then it holds one example:
 
 - *(example — replace)* Never submit a payment form, even on staging; stop at the confirm screen.
+- *(example — replace)* Never run backend sessions (a back-office tool) on an assistant account: the in-app assistant never sees
+  them, so its session counts drift. Enforced by the guard hook from `config/guard.json` → `accountGuards`.
 
 ## Working with the tester
 
@@ -185,7 +187,7 @@ Habits that each cost a report revision or a wrong verdict when skipped. They ap
 
 | When | What happens |
 |---|---|
-| Before a shell command, a file write or an MCP `run` (`scripts/hooks/guard.js`) | **Blocked:** reading or writing `.env` / `.env.example` · a flow with `id: "~…"` or a `point:` without the `# COORDINATES:` comment. **Tester is asked:** a flow with a `clearState` command · editing an existing report under `reports/` · rewriting the testability register · any `git push` |
+| Before a shell command, a file write or an MCP `run` (`scripts/hooks/guard.js`) | **Blocked:** reading or writing `.env` / `.env.example` · a flow with `id: "~…"` or a `point:` without the `# COORDINATES:` comment. **Tester is asked:** a flow with a `clearState` command · editing an existing report under `reports/` · rewriting the testability register · any `git push` · **Per account type** *(unit)*: a tool listed in `config/guard.json` → `accountGuards` is blocked on matching accounts and asked on unknown ones |
 | After a doc edit (`npm run kb-lint -- --hook`) | broken links / anchors and rules-index gaps in the edited file come back as an error to fix |
 | Session start (`scripts/hooks/session.js start`) | status block: attached device, phone account, stale KB sources, runs still to file in Hound, new commits in the backend repos (when enabled) |
 | When Claude stops (`session.js stop`) | one reminder per session while `npm run hound-status` is not clean |
