@@ -116,8 +116,19 @@ backend one. **Requires a debug build that logs HTTP** — on a release build `n
 - Which backend is the build pointing at? Trigger any request and read the host:
   `grep -oE -- '--> [A-Z]+ https://[^/ ]+' <net.log> | sort | uniq -c`.
 - Cite the request lines (method, path, status, time) as evidence in findings and reports.
+- **Analytics events:** `scripts/release-tools/events.sh` — same commands as `net.sh` (`calls`, `grep`, `start`, `stop`)
+  over the logcat tag your debug build logs analytics under (`EVENTS_TAG` *(unit)*, `EVENTS_HIDE` for heartbeats).
+  Name + feature only: it does not read event properties.
+- **Kill on a request, not by hand:** `scripts/release-tools/kill-on-request.sh <run> '<regex>' [delay_s]` waits for a
+  matching request in the streamed `net.log`, waits `delay_s`, then force-stops the app — for "kill N seconds after X"
+  checks (process death mid-flow, a flag marked too early). Run it in the background, then drive the flow. It takes no
+  screenshot by default: during a camera session that would capture the user's camera.
 
 ## Evidence capture
+- **Visual comparison for reports:** `scripts/release-tools/vr_compare.py <baseline.png> <current.png> <out_prefix> --top N --bottom N
+  [--mask y0:y1]` cuts the system bars (status / navigation bar heights from `adb shell dumpsys window`, per device), paints
+  declared dynamic bands the same in both images, and prints a match % with the changed regions boxed in
+  `<out_prefix>_diff.png`. Maestro's `assertScreenshot` stays the pass/fail gate in the flow; this is what the report shows.
 - `take_screenshot` returns the image inline only. Save every capture with
   `adb -s <dev> exec-out screencap -p > screenshots/test_runs/<date>/<label>.png`
   (or `scripts/release-tools/screen.sh <label>`, which also saves the hierarchy).

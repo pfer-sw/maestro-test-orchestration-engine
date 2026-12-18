@@ -58,3 +58,8 @@ script fails, log it and continue.
 - **Never flag backend-driven values**: durations, titles, badges, counters, server-provided copy.
 - Keep per-file Figma notes (outdated areas, key naming) in the feature's release runbook under
   `kb/local/release/`.
+
+## Reading a Figma node's text and colours
+`node scripts/figma-node-text.mjs <fileKey> <nodeId> [regex]` prints the TEXT layers under a node (path :: text) and, with a
+regex, the solid fills of matching layers as hex — copy checks and design-token tables (e.g. a colour ramp) without
+exporting images. Auth: `FIGMA_TOKEN` in `.env` (the tester adds it).
