@@ -70,7 +70,10 @@ script's header for arguments):
 
 ## 7. Report
 **First:** the scope line, OK'd by the tester, and the "new?" history check — [`claims-and-scope.md`](claims-and-scope.md).
-Release template ([`RELEASE_REPORT_TEMPLATE.md`](../../reports/_template/RELEASE_REPORT_TEMPLATE.md)),
+Write the run down once, in `reports/adhoc/<run>/run.json`, and generate everything from it: the HTML report
+([`reports/_template/adhoc-report/`](../../reports/_template/adhoc-report/README.md) — one card per case: moment, optional
+assistant reasoning, endpoints, screenshots) and the Hound spec (`npm run hound-from-run`). A run too big for cards uses the
+release template ([`RELEASE_REPORT_TEMPLATE.md`](../../reports/_template/RELEASE_REPORT_TEMPLATE.md)) instead,
 scoped: the header names the change under test and environment; legs not exercised are
 `NOT TESTED` rows, never omitted. Rules learnt go to `kb/local/rules/` as usual.
 Then file the results on the ticket in Hound, or state why not — [`hound-reporting.md`](hound-reporting.md).

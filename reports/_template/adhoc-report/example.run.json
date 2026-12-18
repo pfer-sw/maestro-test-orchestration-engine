@@ -1,0 +1,48 @@
+{
+ "title": "Notes sync retest",
+ "out": "notes-sync_report.html",
+ "shots_dir": "screenshots/test_runs/2026-01-15",
+ "eyebrow": "Example Notes · Android 1.4.0 (140) · Pixel 7 · Staging",
+ "h1": "A note edited offline syncs once the phone is back online",
+ "lede": "Ad-hoc retest of PRJ-123 on Android 1.4.0 (140), Staging, 2026-01-15. Claude drove the app with the Maestro CLI and read the traffic. <em>(example — replace)</em>",
+ "labels": { "reasoning": "" },
+ "verdict": [
+  { "k": "Offline edit", "pill": "PASS", "cls": "ok", "text": "The edit is kept locally and synced on reconnect." }
+ ],
+ "cases": [
+  {
+   "id": "c1", "label": "AC1", "short": "Offline edit", "status": ["ok", "PASS"],
+   "title": "An edit made offline syncs on reconnect",
+   "subtitle": "member-01 · 10:02–10:06",
+   "note": "Airplane mode on → edited the note → airplane mode off: one <code>PUT /v1/notes/42</code> (200) at 10:05.",
+   "moments": [
+    { "who": "user", "t": "10:02", "text": "Edits the note title while offline" },
+    { "who": "system", "t": "10:05", "text": "Back online — sync badge clears" }
+   ],
+   "chain": [["10:05:12", "app", "PUT /v1/notes/42", "200, title updated"]],
+   "ask": null,
+   "shots": [["notes_01_offline_edit", "Offline edit"], ["notes_02_synced", "After reconnect"]],
+   "hound": {
+    "title": "Notes user: an edit made offline syncs once the phone is back online",
+    "description": "PRJ-123: offline edits are queued and sent on reconnect.",
+    "preconditions": "Logged-in user with one note.",
+    "steps": [
+     { "action": "Turn on airplane mode and edit the note title", "expected": "The edit shows; a pending-sync badge appears" },
+     { "action": "Turn airplane mode off", "expected": "One PUT for the note; the badge clears" }
+    ]
+   }
+  }
+ ],
+ "identity": [
+  ["Environment", "Staging"],
+  ["Build", "Android 1.4.0 (140) dev, Pixel 7"],
+  ["Accounts", "member-01 · password <code>example-only</code>"]
+ ],
+ "notes": ["iOS not run in this retest."],
+ "footer": "Generated from run.json · example",
+ "hound": {
+  "ticket": "PRJ-123", "persona": "<persona key>", "componentId": 1, "folderPath": "/Area/Feature",
+  "execution": "automated", "platform": "android",
+  "notes": "Run on Staging. (example — replace)"
+ }
+}

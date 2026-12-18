@@ -16,6 +16,7 @@
     "viewer:install": "bash tools/vscode-maestro-viewer/build-vsix.sh",
     "trace": "node scripts/llm-trace.js",
     "hound-report": "node scripts/hound-report.js",
+    "hound-from-run": "node scripts/hound-from-run.js",
     "hound-status": "node scripts/hound-status.js",
     "kb-lint": "node scripts/kb-lint.js"
   },
