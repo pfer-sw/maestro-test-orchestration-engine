@@ -15,7 +15,8 @@
  *       "status": "passed",                        // passed | failed | blocked | not_run | not_applicable
  *       "notes": "…",
  *       "ticket": "PRJ-124",                       // optional: file this case on another ticket
- *       "notApplicable": ["ios"],                  // optional: platforms filed not_applicable (scope backend)
+ *       "notApplicable": ["ios"],                  // optional: platforms filed not_applicable (out of scope)
+ *       "notApplicableNote": "…",                 // optional: their note (default: the backend wording) — platform-only tickets
  *       "evidence": ["screenshots/test_runs/<date>/<label>.png"]
  *     }]
  *   }
@@ -104,7 +105,8 @@ for (const [ticketKey, cases] of byTicket) {
       platform: other,
       status: 'not_applicable',
       execution: spec.execution ?? 'automated',
-      notes: `Backend/AI change, platform-independent: verified through the ${platform} client (${c.status}).`,
+      notes: c.notApplicableNote
+        ?? `Backend/AI change, platform-independent: verified through the ${platform} client (${c.status}).`,
     })),
   ]);
   if (dryRun) {

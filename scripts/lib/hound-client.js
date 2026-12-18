@@ -46,8 +46,18 @@ export async function getTicket(key) {
   return data.request ?? data;
 }
 
+/** Tickets linked to a ticket (numeric id). */
+export async function getTicketLinks(ticketId) {
+  return request('GET', `/api/requests/${ticketId}/links`);
+}
+
 export async function listPersonas(project) {
   return (await request('GET', `/api/hound/projects/${project}/personas`)).personas;
+}
+
+/** One page of the project's test-case library → { testCases, total, pageSize, folders, … } (folders: where a new case may go). */
+export async function listTestCases(project, { page = 1 } = {}) {
+  return request('GET', `/api/hound/projects/${project}/test-cases?page=${page}`);
 }
 
 export async function getTestCase(project, key) {
