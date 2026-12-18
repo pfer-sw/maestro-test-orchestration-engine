@@ -46,3 +46,6 @@ kb/**
 *.tmp
 *.log
 dashboard.html
+
+# ─── Local caches (digests, state) ────────────────────────────────────────────
+.cache/

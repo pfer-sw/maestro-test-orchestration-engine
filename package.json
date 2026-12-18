@@ -21,6 +21,7 @@
     "gyro": "node scripts/gyro-ticket.js",
     "gyro-file-bug": "node scripts/gyro-file-bug.mjs",
     "gyro-comment": "node scripts/gyro-comment.mjs",
+    "backend-repos": "node scripts/backend-repos.js",
     "kb-lint": "node scripts/kb-lint.js"
   },
   "dependencies": {

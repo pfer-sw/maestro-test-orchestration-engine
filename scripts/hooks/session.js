@@ -3,7 +3,9 @@
  * Session hooks (.claude/settings.json). Never throw, never block.
  *
  *   session.js start   SessionStart — one status block for Claude and the tester: attached devices, the account
- *                      the phone is logged into, stale KB sources, runs still to file in Hound.
+ *                      the phone is logged into, stale KB sources, runs still to file in Hound, and what changed in
+ *                      the backend repos the team reads (scripts/backend-repos.js — off until config/backend-repos.json
+ *                      is enabled).
  *   session.js stop    Stop — reminds once per session when `npm run hound-status` is not clean (non-negotiable 13).
  */
 import fs from 'fs';
@@ -35,7 +37,10 @@ async function start() {
   const open = houndOpen();
   lines.push(open.length ? `Hound: ${open.length} run(s) still to file —\n  ${open.join('\n  ')}` : 'Hound: clean');
   const text = `Project status at session start\n${lines.join('\n')}`;
-  process.stdout.write(JSON.stringify({ systemMessage: text, hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }));
+  let repos = { summary: '', context: '' };
+  try { repos = (await import(path.join(ROOT, 'scripts/backend-repos.js'))).buildDigest({ hook: true }); } catch { /* digest is best effort */ }
+  const shown = [text, repos.summary].filter(Boolean).join('\n\n');
+  process.stdout.write(JSON.stringify({ systemMessage: shown, hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: [text, repos.context].filter(Boolean).join('\n\n') } }));
 }
 
 async function stop() {

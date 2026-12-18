@@ -71,6 +71,7 @@ Flavor ids are the keys of `config/flavors.json`.
 | Filing run results + evidence on a Gyro ticket (Hound test cases) | [`docs/workflows/hound-reporting.md`](docs/workflows/hound-reporting.md) · `npm run hound-from-run -- <run.json>` → `npm run hound-report -- <hound.json>` · `npm run hound-status` |
 | Gyro tickets: read one, file a bug or a QA comment with screenshots inline | `npm run gyro -- <KEY> [--links]` (read-only) · `npm run gyro-file-bug -- <desc.md> "<title>" <platform> <img dir>` · `npm run gyro-comment -- <KEY> <body.md> <img dir>` — `{{file.png}}` placeholders become inline images; defaults in `config/gyro.json` |
 | Ad-hoc report (one `run.json` → HTML report + Hound spec) | [`reports/_template/adhoc-report/README.md`](reports/_template/adhoc-report/README.md) |
+| Backend repos the team reads — read-only *(unit)* | `config/backend-repos.json` (off until `"enabled": true`) · `npm run backend-repos` = new commits since the last look, ⭐ on tracked topics / ticket keys (also at session start). Read and grep only, never run it. Use it to **set up** cases (triggers, user states, gating flags) and to **explain** a finding before filing — expected results still come from the requirements / rules; a code-vs-requirement gap is NEEDS INPUT, not a pass |
 | Engineering decisions | [`docs/engineering-decisions.md`](docs/engineering-decisions.md) |
 | Before saying "new", generating a report, or handing off a file | [`docs/workflows/claims-and-scope.md`](docs/workflows/claims-and-scope.md) — history check, scope line OK'd by the tester, absolute path + `open -R` |
 | Check links, anchors, rules index, accounts and taxonomy (no device) | `npm run kb-lint` — also runs by itself after every doc edit (hook) |
@@ -186,7 +187,7 @@ Habits that each cost a report revision or a wrong verdict when skipped. They ap
 |---|---|
 | Before a shell command, a file write or an MCP `run` (`scripts/hooks/guard.js`) | **Blocked:** reading or writing `.env` / `.env.example` · a flow with `id: "~…"` or a `point:` without the `# COORDINATES:` comment. **Tester is asked:** a flow with a `clearState` command · editing an existing report under `reports/` · rewriting the testability register · any `git push` |
 | After a doc edit (`npm run kb-lint -- --hook`) | broken links / anchors and rules-index gaps in the edited file come back as an error to fix |
-| Session start (`scripts/hooks/session.js start`) | status block: attached device, phone account, stale KB sources, runs still to file in Hound |
+| Session start (`scripts/hooks/session.js start`) | status block: attached device, phone account, stale KB sources, runs still to file in Hound, new commits in the backend repos (when enabled) |
 | When Claude stops (`session.js stop`) | one reminder per session while `npm run hound-status` is not clean |
 
 A unit tightens or loosens the guard in `scripts/hooks/guard.js` (e.g. deny `clearState` outright, or allow one push target).

@@ -1,0 +1,52 @@
+{
+  "description": "Backend repos the team reads (never runs) to set up cases and explain findings — read by scripts/backend-repos.js (SessionStart hook + npm run backend-repos). Expected results still come from the requirements. Set \"enabled\": true once the repos below are yours. (example — replace)",
+  "enabled": false,
+  "cloneRoot": "~/workspace",
+  "branches": [
+    "main",
+    "staging"
+  ],
+  "repos": [
+    {
+      "name": "example-api",
+      "url": "https://github.com/example-org/example-api.git",
+      "what": "REST API behind the app"
+    },
+    {
+      "name": "example-assistant",
+      "url": "https://github.com/example-org/example-assistant.git",
+      "what": "in-app assistant: prompts, tools, events"
+    }
+  ],
+  "ticketKeyPattern": "\\bPRJ-\\d{2,6}\\b",
+  "trackedKeySources": [
+    "kb/local/rules",
+    "docs/FOLLOW-UPS.md"
+  ],
+  "topics": [
+    {
+      "name": "Onboarding",
+      "keywords": [
+        "onboarding",
+        "first launch",
+        "welcome"
+      ]
+    },
+    {
+      "name": "Sync",
+      "keywords": [
+        "sync",
+        "offline",
+        "conflict"
+      ]
+    }
+  ],
+  "muteKeywords": [
+    "other-unit"
+  ],
+  "focusKeywords": [
+    "notes-app"
+  ],
+  "maxPerBranch": 25,
+  "fetchEveryHours": 6
+}

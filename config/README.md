@@ -180,6 +180,16 @@ prompt that would trigger a real-world escalation outside a deliberate, document
 `preconditions`, `preambleMessages[]`, `testPrompt`, `expectedBehaviors[]`,
 `unexpectedBehaviors[]` (plus matrix-specific fields such as `testMode`).
 
+## `backend-repos.json` — the backend repos the team reads (optional)
+
+Read by `scripts/backend-repos.js` (`npm run backend-repos`, and the SessionStart hook). Shipped with `"enabled": false`:
+the digest stays silent until a unit lists its own repos and turns it on. `cloneRoot` (blobless clones live there),
+`branches` (e.g. the production line + the test environment's branch), `repos[{name, url, what}]`,
+`ticketKeyPattern` (regex; keys found in `trackedKeySources` mark commits that name them), `topics[{name, keywords[]}]`
+(marks commits on features you test), `muteKeywords` / `focusKeywords` (drop other teams' commits unless they also name
+your focus), `maxPerBranch`, `fetchEveryHours` (the hook fetches at most this often; it never clones). Cache:
+`.cache/backend-repos/` (gitignored).
+
 ## `gyro.json` — defaults for filing bugs and comments in Gyro
 
 Read by `scripts/gyro-file-bug.mjs` (and kept next to the Hound settings in `.env`: `HOUND_BASE_URL`, `HOUND_API_KEY`).
